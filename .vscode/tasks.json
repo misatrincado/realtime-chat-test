@@ -1,0 +1,41 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "run-backend",
+      "type": "shell",
+      "command": "npm install && node server.js",
+      "options": {
+        "cwd": "${workspaceFolder}/backend"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "run-react",
+      "type": "shell",
+      "command": "npm install && npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/react-chat"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "run-vue",
+      "type": "shell",
+      "command": "npm install && npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/vue-chat"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "run-all",
+      "dependsOn": [
+        "run-backend",
+        "run-react",
+        "run-vue"
+      ],
+      "dependsOrder": "parallel"
+    }
+  ]
+}
