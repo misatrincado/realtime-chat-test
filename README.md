@@ -1,6 +1,24 @@
-## Ejecutar el proyecto
+# Realtime Chat – React + Vue + Socket.io
 
-El repositorio incluye **tareas de VSCode** para levantar todo el entorno de desarrollo rápidamente.
+Aplicación de **chat en tiempo real** que demuestra comunicación entre **dos clientes distintos (React y Vue)** conectados al mismo **servidor Socket.io**.
+
+El objetivo del proyecto es mostrar una **arquitectura simple y clara**, permitiendo enviar y recibir mensajes entre aplicaciones desarrolladas con diferentes frameworks.
+
+---
+
+## Arquitectura
+
+El proyecto contiene tres aplicaciones:
+
+- **backend** → servidor Node.js con Socket.io que gestiona las conexiones y retransmite los mensajes.
+- **react-chat** → cliente de chat construido con React + Zustand.
+- **vue-chat** → cliente de chat construido con Vue 3 + Pinia.
+
+Ambos clientes se conectan al mismo servidor y pueden comunicarse entre sí.
+
+---
+
+## Ejecutar el proyecto
 
 ### Requisitos
 
@@ -8,68 +26,48 @@ El repositorio incluye **tareas de VSCode** para levantar todo el entorno de des
 - npm
 - Visual Studio Code
 
-### Ejecutar todo el entorno
+### Pasos
 
 1. Abrir el proyecto en **VSCode**
-2. Abrir la paleta de comandos:
+2. Abrir la paleta de comandos: Cmd + Shift + P
+3. Ejecutar: Tasks: Run Task
+4. Seleccionar: run-all
 
-Cmd + Shift + P
+Esto iniciará:
 
-3. Ejecutar:
+Backend → http://localhost:3001
+React Chat → http://localhost:5173
+Vue Chat → http://localhost:5174
 
-Tasks: Run Task
+Ambos frontends se conectarán automáticamente al servidor y podrán intercambiar mensajes en tiempo real.
 
-4. Seleccionar:
+## Características
 
-run-all
+- Chat en **tiempo real**
+- Cliente **React**
+- Cliente **Vue**
+- Comunicación entre frameworks
+- **Nombre de usuario configurable**
+- **Avatar opcional**
+- **Persistencia de nombre y avatar con localStorage**
+- **Auto-scroll automático** al recibir mensajes
+- **Indicador de estado de conexión**
+- **Logout para limpiar sesión**
 
-Esto iniciará los tres servicios en paralelo:
+## Estructura frontend
 
-- **Backend Socket.io** → http://localhost:3001  
-- **React Chat** → http://localhost:5173  
-- **Vue Chat** → http://localhost:5174  
+Cada cliente sigue una estructura similar:
 
-Ambas aplicaciones frontend se conectan al **mismo servidor Socket.io**, permitiendo enviar y recibir mensajes en tiempo real entre React y Vue.
+- **components** → interfaz del chat
+- **services** → conexión con Socket.io
+- **store** → estado global
+- **types** → modelos de datos
 
 ---
 
-## Decisiones técnicas
-
-- **TypeScript** para tipado fuerte y mayor mantenibilidad.
-- **Separación de responsabilidades** entre componentes UI, estado y servicios.
-- **Servicio dedicado para Socket.io** para centralizar la conexión y evitar múltiples instancias.
-- **Estado global**:
-  - React → Zustand
-  - Vue → Pinia
-- **Componentización** del chat (Header, MessageList, MessageInput) para mantener el código modular.
-
----
-
-## Arquitectura
-
-El repositorio se compone de tres aplicaciones independientes:
-
-backend/
-react-chat/
-vue-chat/
-
-
-### Backend
-
-Servidor mínimo en **Node.js + Socket.io** encargado de manejar conexiones y retransmitir los mensajes a todos los clientes conectados.
-
-### Frontend
-
-Cada aplicación frontend sigue una estructura similar:
-
-- **components/** → componentes de interfaz
-- **services/** → conexión con Socket.io
-- **store / stores/** → manejo de estado global
-- **types/** → modelos de datos compartidos
-
-El flujo de mensajes es:
+## Flujo del chat
 
 1. El usuario envía un mensaje desde el frontend.
-2. El cliente emite el evento `message` al servidor.
-3. El servidor lo retransmite a todos los clientes conectados.
+2. El cliente emite el evento al servidor.
+3. El servidor retransmite el mensaje a todos los clientes.
 4. Cada aplicación actualiza su estado y renderiza el mensaje en tiempo real.

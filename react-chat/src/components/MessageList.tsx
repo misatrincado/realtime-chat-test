@@ -1,9 +1,15 @@
+import { useEffect, useRef } from "react"
 import { useChatStore } from "../store/chatStore"
 
 const MessageList = () => {
+  const bottomRef = useRef<HTMLDivElement | null>(null)
 
   const messages = useChatStore(s=>s.messages)
   const username = useChatStore(s=>s.username)
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages])
 
   return (
 
@@ -48,7 +54,7 @@ const MessageList = () => {
         )
 
       })}
-
+      <div ref={bottomRef}></div>
     </div>
   )
 }

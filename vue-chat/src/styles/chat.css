@@ -21,21 +21,40 @@ body{
 /* HEADER */
 
 .chat-header{
+  position:relative;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:16px 24px;
+  padding:10px 16px;
   background:#020617;
-  border-bottom:1px solid #1e293b;
+  color:white;
 }
+
+.chat-container {
+  height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 
 .header-logo{
   width:120px;
 }
 
 .header-title{
-  font-weight:600;
-  font-size:18px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:bold;
+}
+
+.header-title > img {
+  width: 20px;
+  margin-right: 12px;
 }
 
 .status-icon{
@@ -66,14 +85,27 @@ body{
 
 /* MENSAJES */
 
-.chat-messages{
-  flex:1;
-  overflow-y:auto;
-  padding:20px;
-  display:flex;
-  flex-direction:column;
-  gap:14px;
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
+
+.chat-card {
+  background: white;
+  width: 100%;
+  max-width: 700px;
+  height: 80vh;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+
 
 /* MENSAJE ROW */
 
@@ -130,6 +162,9 @@ body{
 
 .message-row.self .message-time{
   color:#999999;
+}
+.message-time {
+  font-size: 12px;
 }
 
 
@@ -246,4 +281,83 @@ body{
 
 .username-btn:hover{
   background:#1d4ed8;
+}
+
+.username-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.username-card {
+  background: white;
+  color: #020617;
+  padding: 30px;
+  border-radius: 12px;
+  width: 320px;
+  text-align: center;
+}
+
+.avatar-upload {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+
+.avatar-preview {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #22c55e;
+  background: #334155;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.avatar-preview:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.avatar-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  font-size: 32px;
+}
+
+.username-input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+}
+
+.username-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #22c55e;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.username-btn:hover {
+  background: #16a34a;
 }
