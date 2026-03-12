@@ -4,7 +4,7 @@ import type { ChatMessage } from "../types/chat"
 export interface ChatState {
   messages: ChatMessage[]
   connected: boolean
-  username: string
+  username: null
 
   setUsername: (name: string) => void
   addMessage: (msg: ChatMessage) => void
@@ -15,7 +15,7 @@ export const useChatStore = create<ChatState>((set) => ({
 
   messages: [],
   connected: false,
-  username: "Usuario",
+  username: null,
 
   setUsername: (name: string) =>
     set({ username: name }),

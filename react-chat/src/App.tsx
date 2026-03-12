@@ -1,19 +1,43 @@
-import ChatWindow from "./components/ChatWindow";
-import { useSocket } from "./hook/useSocket";
+import { useChatStore } from "./store/chatStore"
+import { useSocket } from "./hook/useSocket"
+import UsernameModal from "./components/UsernameModal"
+import ChatHeader from "./components/ChatHeader"
+import MessageList from "./components/MessageList"
+import ChatInput from "./components/ChatInput"
+import "./styles/chat.css"
 
-function App() {
+function App(){
 
-  useSocket();
+  useSocket() // ← IMPORTANTE
 
-  return (
-    <div>
+  const username = useChatStore(s => s.username)
 
-      <h1>Realtime Chat</h1>
+  if(!username){
+    return <UsernameModal/>
+  }
 
-      <ChatWindow />
+  return(
+
+    <div className="app-container">
+
+      <ChatHeader/>
+
+      <div className="chat-wrapper">
+
+        <div className="chat-card">
+
+          <MessageList/>
+
+          <ChatInput/>
+
+        </div>
+
+      </div>
 
     </div>
-  );
+
+  )
+
 }
 
-export default App;
+export default App

@@ -1,16 +1,39 @@
 <script setup lang="ts">
-import ChatWindow from "./components/ChatWindow.vue"
+
+import { useChatStore } from "./stores/chatStore"
 import { useSocket } from "./composables/useSocket"
 
+import UsernameModal from "./components/UsernameModal.vue"
+import ChatHeader from "./components/ChatHeader.vue"
+import MessageList from "./components/MessageList.vue"
+import ChatInput from "./components/ChatInput.vue"
+
+const store = useChatStore()
+
 useSocket()
+
 </script>
 
 <template>
-  <div style="padding:20px">
 
-    <h1>Chat Realtime</h1>
+<UsernameModal v-if="store.username === null" />
 
-    <ChatWindow />
+<div v-else class="app-container">
+
+  <ChatHeader/>
+
+  <div class="chat-wrapper">
+
+    <div class="chat-card">
+
+      <MessageList/>
+
+      <ChatInput/>
+
+    </div>
 
   </div>
+
+</div>
+
 </template>
